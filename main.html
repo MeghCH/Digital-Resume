@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./style.css" />
     <style type="text/tailwindcss">
       @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+      @expand expand (&:where([data-expand=expand], [data-expand=expand] *));
       @theme {
         --font-bulb: "Bulb";
         --font-air: "Air";
@@ -96,131 +97,173 @@
     <div class="w-full max-w-6xl px-4 md:px-8 pt-36 pb-24 lg:pt-32">
       <main class="space-y-20">
         <section>
-          <header class="mb-6">
+          <header class="mb-6 flex items-center justify-end space-x-3">
             <h1
               class="font-bulb section-title text-right animate-[fadeInUp_0.9s_ease-out_forwards]"
             >
               Profile
             </h1>
+            <button
+              class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              onclick="toggleText()"
+              id="button"
+              aria-label="Expand theme"
+            >
+              <svg
+                class="w-6 h-6"
+                class="chevron-down"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
           </header>
           <hr
             class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
           />
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="card">
-              My name is Meghan, and I'm a web developer. But before diving into
-              lines of code and digital projects, my life followed a very
-              different path.
+
+          <span id="dots">...</span>
+          <div id="more" class="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
             </div>
-            <div class="card">
-              For several years, I worked in early childhood education. It was a
-              rewarding job, full of care, laughter, and human connection — but
-              deep down, something was missing.
-            </div>
-            <div class="card">
-              The days started to feel repetitive, and I could feel that inner
-              spark slowly fading — the spark of curiosity, challenge, and the
-              constant desire to learn.
-            </div>
-            <div class="card">
-              I needed a change, something more stimulating — a world where
-              every problem would be a puzzle to solve, where creativity could
-              meet logic.
-            </div>
-            <div class="card">
-              That's when I discovered web development — a field that offered
-              all that and so much more. Learning to code was a real revelation.
-            </div>
-            <div class="card">
-              I found the perfect balance between reflection, precision, and
-              imagination. It gave me what I had been looking for: the chance to
-              build, to experiment, and to grow.
-            </div>
-            <div class="card">
-              Today, as a web developer, I feel truly fulfilled in what I do.
-              Every line of code is a small victory, every project a new
-              adventure.
-            </div>
-            <div class="card">
-              Changing careers wasn't an escape — it was a rebirth. I dared to
-              reinvent my path and found joy in creating the digital world I
-              once only imagined.
+          </div>
+        </section>
+
+        <section class="px-4">
+          <div class="flex items-center mb-2">
+            <h2 class="section-title mb-6">Experience</h2>
+            <button
+              class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border mb-6 border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              onclick="toggleText()"
+              id="button_bis"
+              aria-label="Expand theme"
+            >
+              <svg
+                class="w-6 h-6"
+                class="chevron-down"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+          <hr
+            class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
+          />
+          <span id="dots_bis">...</span>
+          <div id="more_bis" class="hidden_bis">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <article class="card">
+                <p class="font-bulb text-lg">2025–2028</p>
+                <p class="text-base">
+                  Epitech — Bachelor's Degree in Computer Science
+                </p>
+              </article>
+              <article class="card">
+                <p class="font-bulb text-lg">2025</p>
+                <p class="text-base">
+                  OpenClassrooms — CLI basics · Python basics · Program with
+                  JavaScript · Excel fundamentals
+                </p>
+              </article>
+              <article class="card">
+                <p class="font-bulb text-lg">2018</p>
+                <p class="text-base">
+                  High school diploma — economic and social
+                </p>
+              </article>
             </div>
           </div>
         </section>
 
         <section>
-          <h2 class="section-title mb-6">Experience</h2>
-          <hr
-            class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
-          />
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <article class="card">
-              <p class="font-bulb text-lg">2025–2028</p>
-              <p class="text-base">
-                Epitech — Bachelor's Degree in Computer Science
-              </p>
-            </article>
-            <article class="card">
-              <p class="font-bulb text-lg">2025</p>
-              <p class="text-base">
-                OpenClassrooms — CLI basics · Python basics · Program with
-                JavaScript · Excel fundamentals
-              </p>
-            </article>
-            <article class="card">
-              <p class="font-bulb text-lg">2018</p>
-              <p class="text-base">High school diploma — economic and social</p>
-            </article>
+          <div class="mb-6 flex items-center justify-end space-x-3">
+            <h3 class="section-title text-right mb-4">Education</h3>
+            <button
+              class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border mb-6 border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              aria-label="Expand theme"
+            >
+              <svg
+                class="w-6 h-6"
+                class="chevron-down"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
           </div>
-        </section>
-
-        <section>
-          <h3 class="section-title mb-6">Education</h3>
           <hr
             class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
           />
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="card">
-              I really love cinema, especially discovering how films are made
-              and what goes on behind the scenes.
-            </div>
-            <div class="card">
-              Music has always been part of my life. Inspired by my father's
-              guitar, I started learning piano to express emotions and
-              creativity.
-            </div>
-            <div class="card">
-              I love traveling and discovering new cuisines.
-            </div>
-            <div class="card">
-              I'm passionate about AAA video games and their immersive stories.
-              <em>The Last of Us</em> will forever be my favorite.
+          <span id="dots">...</span>
+          <div id="more" class="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
             </div>
           </div>
         </section>
 
         <section>
-          <h3 class="section-title mb-6">Skills</h3>
+          <div class="flex items-center w-full px-4">
+            <h3 class="section-title mb-4">Skills</h3>
+            <button
+              class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border mb-6 border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              aria-label="Expand theme"
+            >
+              <svg
+                class="w-6 h-6"
+                class="chevron-down"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+          </div>
           <hr
             class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
           />
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="card">
-              I really love cinema, especially discovering how films are made
-              and what goes on behind the scenes.
-            </div>
-            <div class="card">
-              Music has always been part of my life. Inspired by my father's
-              guitar, I started learning piano to express emotions and
-              creativity.
-            </div>
-            <div class="card">
-              I love traveling and discovering new cuisines.
-            </div>
-            <div class="card">
-              I'm passionate about AAA video games and their immersive stories.
-              <em>The Last of Us</em> will forever be my favorite.
+          <span id="dots">...</span>
+          <div id="more" class="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
             </div>
           </div>
         </section>

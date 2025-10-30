@@ -1,5 +1,5 @@
 <?php
 
-$db = './database/resume.db';
+$db = __DIR__ .'/../database/resume.db';
 
 ?>

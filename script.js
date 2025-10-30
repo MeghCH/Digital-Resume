@@ -23,6 +23,59 @@ function toggleDarkMode() {
   }
 }
 
+function toggleText() {
+            var dots = document.getElementById("dots");
+            var moreText = document.getElementById("more");
+            var button = document.getElementById("button");
+
+            if (dots.classList.contains("hidden")) {
+                // Show the dots
+                dots.classList.remove("hidden");
+
+                // Hide the more text
+                moreText.classList.add("hidden");
+
+                // change text of the button
+                button.innerHTML = "Read more";
+            } else {
+                // Hide the dots
+                dots.classList.add("hidden");
+
+                // hide the more text
+                moreText.classList.remove("hidden");
+
+                // change text of the button
+                button.innerHTML = "Read less";
+            }
+        }
+  
+        function toggleText() {
+            var dots = document.getElementById("dots_bis");
+            var moreText = document.getElementById("more_bis");
+            var button = document.getElementById("button_bis");
+
+            if (dots.classList.contains("hidden")) {
+                // Show the dots
+                dots.classList.remove("hidden");
+
+                // Hide the more text
+                moreText.classList.add("hidden");
+
+                // change text of the button
+                button.innerHTML = "Read more";
+            } else {
+                // Hide the dots
+                dots.classList.add("hidden");
+
+                // hide the more text
+                moreText.classList.remove("hidden");
+
+                // change text of the button
+                button.innerHTML = "Read less";
+            }
+        }
+
+
 // https://stackoverflow.com/questions/77628677/how-do-i-make-an-element-follow-the-mouse
 
 // Fonction pour l'animation du curseur fleur.
