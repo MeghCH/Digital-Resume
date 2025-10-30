@@ -1,0 +1,31 @@
+#Note pour Seyf!
+#Pour Host
+
+-Docker a besoin de sa pour executer une VM
+modprobe kvm
+
+-si le host a un intel
+modprobe kvm_intel
+
+-Pour vérif si sa marche
+lsmod | grep kvm
+
+-pour vérif les autorisation
+ls -al /dev/kvm
+
+-ajouter son user pour avoir les perm
+sudo usermod -aG kvm $USER
+
+-installer docker dépendance
+sudo snap install docker
+
+-lancer La vm
+docker run -d -p 8080:80 docker/welcome-to-docker
+
+-wiki docker
+https://docs.docker.com/desktop/setup/install/linux/ubuntu/
+https://docs.docker.com/get-started/introduction/get-docker-desktop/
+
+---
+
+
