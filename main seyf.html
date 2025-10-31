@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="./style.css" />
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+      @theme {
+        --font-bulb: "Bulb";
+        --font-air: "Air";
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .card {
+        @apply rounded-2xl border border-neutral-300/70 dark:border-neutral-700/60 bg-white dark:bg-neutral-800 p-5 shadow-sm hover:shadow-md transition;
+      }
+      .section-title {
+        @apply font-bulb font-medium text-3xl sm:text-4xl uppercase;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+    <script type="text/javascript" src="script.js" defer></script>
+  </head>
+  <body
+    class="bg-neutral-100 text-black dark:bg-neutral-900 dark:text-white min-h-screen flex flex-col items-center"
+  >
+    <div
+      class="fixed bottom-8 lg:bottom-auto lg:top-8 inset-x-0 w-full flex justify-center z-50"
+    >
+      <nav
+        class="flex gap-2 content-center bg-neutral-300/90 dark:bg-neutral-800/90 backdrop-blur rounded-full p-1 shadow-lg text-neutral-700 dark:text-neutral-200"
+      >
+        <a
+          class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
+          href="main.html"
+          >Home</a
+        >
+        <a
+          class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
+          href="about.html"
+          >About</a
+        >
+        <a
+          class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
+          href="project.html"
+          >Projects</a
+        >
+        <a
+          class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
+          href="contact.html"
+          >Contact</a
+        >
+        <button
+          class="size-11 p-2.5"
+          onclick="toggleDarkMode()"
+          aria-label="Toggle theme"
+        >
+          <svg
+            id="Moon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path
+              d="M11.3807 2.01886C9.91573 3.38768 9 5.3369 9 7.49999C9 11.6421 12.3579 15 16.5 15C18.6631 15 20.6123 14.0843 21.9811 12.6193C21.6613 17.8537 17.3149 22 12 22C6.47715 22 2 17.5228 2 12C2 6.68514 6.14629 2.33869 11.3807 2.01886Z"
+            />
+          </svg>
+          <svg
+            id="Sun"
+            xmlns="http://www.w3.org/2000/svg"
+            hidden
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path
+              d="M12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18ZM11 1H13V4H11V1ZM11 20H13V23H11V20ZM3.51472 4.92893L4.92893 3.51472L7.05025 5.63604L5.63604 7.05025L3.51472 4.92893ZM16.9497 18.364L18.364 16.9497L20.4853 19.0711L19.0711 20.4853L16.9497 18.364ZM19.0711 3.51472L20.4853 4.92893L18.364 7.05025L16.9497 5.63604L19.0711 3.51472ZM5.63604 16.9497L7.05025 18.364L4.92893 20.4853L3.51472 19.0711L5.63604 16.9497ZM23 11V13H20V11H23ZM4 11V13H1V11H4Z"
+            />
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <div class="w-full max-w-6xl px-4 md:px-8 pt-36 pb-24 lg:pt-32">
+      <main class="space-y-20">
+        <section>
+          <header class="mb-6 flex items-center justify-end space-x-3">
+            <h1 classe ="font-bulb section-title animate-[fadeInUp_0.9s_ease-out_forwards]"
+            > Meghan/Seyf</h1>
+            <h2 
+              class="font-bulb section-title text-right animate-[fadeInUp_0.9s_ease-out_forwards]"
+            >
+              Profile
+            </h2>
+            <button
+              class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              id="button"
+            >
+              <svg
+                class="w-6 h-6"
+                class="chevron-down"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+          </header>
+          <hr
+            class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
+          />
+          <div id="more" class="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="px-4">
+          <div class="flex items-center mb-2">
+            <h2 class="section-title mb-6">Experience</h2>
+            <button
+              class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border mb-6 border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              id="button_bis"
+              aria-label="Expand theme"
+            >
+              <svg
+                class="w-6 h-6"
+                class="chevron-down"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+          <hr
+            class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
+          />
+          <div id="more_bis" class="hidden_bis">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <article class="card">
+                <p class="font-bulb text-lg">2025–2028</p>
+                <p class="text-base"></p>
+              </article>
+              <article class="card">
+                <p class="font-bulb text-lg">2025</p>
+                <p class="text-base"></p>
+              </article>
+              <article class="card">
+                <p class="font-bulb text-lg">2018</p>
+                <p class="text-base"></p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="mb-6 flex items-center justify-end space-x-3">
+            <h3 class="section-title text-right mb-4">Education</h3>
+            <button
+              class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border mb-6 border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              aria-label="Expand theme"
+            >
+              <svg
+                class="w-6 h-6"
+                class="chevron-down"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+          <hr
+            class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
+          />
+          <div id="more" class="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="flex items-center w-full px-4">
+            <h3 class="section-title mb-4">Skills</h3>
+            <button
+              class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border mb-6 border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              aria-label="Expand theme"
+            >
+              <svg
+                class="w-6 h-6"
+                class="chevron-down"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+          <hr
+            class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
+          />
+          <div id="more" class="hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+              <div class="card"></div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="flex flex-col items-end gap-1 pt-6">
+          <p class="text-base">Meghan CRESCI‑HUMANN</p>
+          <p class="opacity-60">
+            All rights reserved <span class="opacity-40">©</span> 2025
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <div id="custom-cursor">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="rotation-animation"
+      >
+        <circle cx="12" cy="12" r="3" />
+        <path
+          d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5"
+        />
+        <path d="M12 7.5V9" />
+        <path d="M7.5 12H9" />
+        <path d="M16.5 12H15" />
+        <path d="M12 16.5V15" />
+        <path d="m8 8 1.88 1.88" />
+        <path d="M14.12 9.88 16 8" />
+        <path d="m8 16 1.88-1.88" />
+        <path d="M14.12 14.12 16 16" />
+      </svg>
+    </div>
+  </body>
+</html>

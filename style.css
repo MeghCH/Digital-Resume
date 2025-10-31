@@ -16,28 +16,6 @@ body {
   font-family: "Air";
 }
 
-/* Animation du neon vert, effet battement. 1.2=120%. */
-@keyframes scale-loop {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.2);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-/* Appelle l'animation, qui dure 1300ms=1,3s, avec effet doux=ease-in-out. */
-.scale-loop-animation {
-  animation: scale-loop 1300ms ease-in-out infinite;
-}
-/* Meme chose, mais plus rapide. Donner un effet desinchro. */
-.scale-loop-animation-long {
-  animation: scale-loop 700ms ease-in-out infinite;
-}
-
 /* Animation de d'apparition de page, ou l'element commence plus grand=1.5 et plus bas=200px */
 @keyframes appear {
   0% {

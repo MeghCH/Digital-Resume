@@ -3,12 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CV</title>
+    <title>CV — <?= e($owner['name']) ?></title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="./style.css" />
     <style type="text/tailwindcss">
       @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-      @expand expand (&:where([data-expand=expand], [data-expand=expand] *));
       @theme {
         --font-bulb: "Bulb";
         --font-air: "Air";
@@ -33,10 +32,11 @@
         scroll-behavior: smooth;
       }
     </style>
+    
     <script type="text/javascript" src="script.js" defer></script>
   </head>
   <body
-    class="bg-neutral-100 text-black dark:bg-neutral-900 dark:text-white min-h-screen flex flex-col items-center"
+    class="text-air bg-neutral-100 text-black dark:bg-neutral-900 dark:text-white min-h-screen flex flex-col items-center"
   >
     <div
       class="fixed bottom-8 lg:bottom-auto lg:top-8 inset-x-0 w-full flex justify-center z-50"
@@ -44,26 +44,34 @@
       <nav
         class="flex gap-2 content-center bg-neutral-300/90 dark:bg-neutral-800/90 backdrop-blur rounded-full p-1 shadow-lg text-neutral-700 dark:text-neutral-200"
       >
+        <!-- Menu avec ancres internes -->
         <a
           class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
-          href="main.html"
-          >Home</a
+          href="#profile"
+          >Profile</a
         >
         <a
           class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
-          href="about.html"
-          >About</a
+          href="#experience"
+          >Experience</a
         >
         <a
           class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
-          href="project.html"
-          >Projects</a
+          href="#education"
+          >Education</a
         >
         <a
           class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
-          href="contact.html"
+          href="#skills"
+          >Skills</a
+        >
+       
+        <a
+          class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
+          href="mailto:<?= e($owner['email'] ?: 'meghan.cresci@example.com') ?>?subject=Contact%20depuis%20votre%20CV&body=Bonjour%20<?= urlencode($owner['name']) ?>,"
           >Contact</a
         >
+
         <button
           class="size-11 p-2.5"
           onclick="toggleDarkMode()"
@@ -96,22 +104,29 @@
 
     <div class="w-full max-w-6xl px-4 md:px-8 pt-36 pb-24 lg:pt-32">
       <main class="space-y-20">
-        <section>
+        <!-- PROFILE -->
+        <section id="profile">
           <header class="mb-6 flex items-center justify-end space-x-3">
             <h1
+              class="font-bulb section-title animate-[fadeInUp_0.9s_ease-out_forwards]"
+            >
+              <?= e($owner['name']) ?>
+            </h1>
+            <h2
               class="font-bulb section-title text-right animate-[fadeInUp_0.9s_ease-out_forwards]"
             >
               Profile
-            </h1>
+            </h2>
             <button
               class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
-              onclick="toggleText()"
               id="button"
-              aria-label="Expand theme"
+              data-collapse="#profile_more"
+              aria-expanded="false"
+              aria-controls="profile_more"
+              title="Afficher/masquer le profil"
             >
               <svg
-                class="w-6 h-6"
-                class="chevron-down"
+                class="w-6 h-6 chevron-down"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="none"
@@ -127,34 +142,46 @@
           <hr
             class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
           />
-
-          <span id="dots">...</span>
-          <div id="more" class="hidden">
+          
+          <div id="profile_more" class="hidden">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div class="card"></div>
-              <div class="card"></div>
-              <div class="card"></div>
-              <div class="card"></div>
-              <div class="card"></div>
-              <div class="card"></div>
-              <div class="card"></div>
-              <div class="card"></div>
+              <div class="card">
+                <p class="font-bulb text-lg">Nom</p>
+                <p class="text-base"><?= e($owner['name']) ?></p>
+              </div>
+              <div class="card">
+                <p class="font-bulb text-lg">Titre</p>
+                <p class="text-base"><?= e($owner['title'] ?? '—') ?></p>
+              </div>
+              <div class="card">
+                <p class="font-bulb text-lg">Email</p>
+                <p class="text-base"><?= e($owner['email'] ?? '—') ?></p>
+              </div>
+              <div class="card sm:col-span-2 lg:col-span-3">
+                <p class="font-bulb text-lg">Résumé</p>
+                <p class="text-base whitespace-pre-line">
+                  <?= e($owner['summary'] ?? '') ?>
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        <section class="px-4">
+        
+        <section id="experience" class="px-4">
           <div class="flex items-center mb-2">
             <h2 class="section-title mb-6">Experience</h2>
             <button
               class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border mb-6 border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
-              onclick="toggleText()"
               id="button_bis"
+              data-collapse="#experience_more"
+              aria-expanded="false"
+              aria-controls="experience_more"
               aria-label="Expand theme"
+              title="Afficher/masquer l'expérience"
             >
               <svg
-                class="w-6 h-6"
-                class="chevron-down"
+                class="w-6 h-6 chevron-down"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="none"
@@ -170,42 +197,52 @@
           <hr
             class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
           />
-          <span id="dots_bis">...</span>
-          <div id="more_bis" class="hidden_bis">
+          
+          <div id="experience_more" class="hidden">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <?php if ($experiences): ?>
+              <?php foreach ($experiences as $e): ?>
               <article class="card">
-                <p class="font-bulb text-lg">2025–2028</p>
-                <p class="text-base">
-                  Epitech — Bachelor's Degree in Computer Science
+                <p class="font-bulb text-lg">
+                  <?= e($e['start_date']) ?>
+                  –
+                  <?= e($e['end_date'] ?: 'Présent') ?>
                 </p>
-              </article>
-              <article class="card">
-                <p class="font-bulb text-lg">2025</p>
-                <p class="text-base">
-                  OpenClassrooms — CLI basics · Python basics · Program with
-                  JavaScript · Excel fundamentals
+                <p class="text-base font-semibold">
+                  <?= e($e['role']) ?>
+                  —
+                  <?= e($e['company']) ?>
                 </p>
-              </article>
-              <article class="card">
-                <p class="font-bulb text-lg">2018</p>
-                <p class="text-base">
-                  High school diploma — economic and social
+                <?php if (!empty($e['description'])): ?>
+                <p class="text-sm mt-2 whitespace-pre-line">
+                  <?= e($e['description']) ?>
                 </p>
+                <?php endif; ?>
               </article>
+              <?php endforeach; ?>
+              <?php else: ?>
+              <article class="card sm:col-span-2 lg:col-span-3">
+                <p class="opacity-60">Aucune expérience pour le moment.</p>
+              </article>
+              <?php endif; ?>
             </div>
           </div>
         </section>
 
-        <section>
+        
+        <section id="education">
           <div class="mb-6 flex items-center justify-end space-x-3">
             <h3 class="section-title text-right mb-4">Education</h3>
             <button
               class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border mb-6 border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              data-collapse="#education_more"
+              aria-expanded="false"
+              aria-controls="education_more"
               aria-label="Expand theme"
+              title="Afficher/masquer la formation"
             >
               <svg
-                class="w-6 h-6"
-                class="chevron-down"
+                class="w-6 h-6 chevron-down"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="none"
@@ -221,27 +258,49 @@
           <hr
             class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
           />
-          <span id="dots">...</span>
-          <div id="more" class="hidden">
+          
+          <div id="education_more" class="hidden">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div class="card"></div>
-              <div class="card"></div>
-              <div class="card"></div>
-              <div class="card"></div>
+              <?php if ($educations): ?>
+              <?php foreach ($educations as $ed): ?>
+              <div class="card">
+                <p class="font-bulb text-lg"><?= e($ed['school']) ?></p>
+                <p class="text-base"><?= e($ed['degree'] ?? '—') ?></p>
+                <p class="text-sm opacity-70">
+                  <?= e($ed['start_year']) ?>
+                  –
+                  <?= e($ed['end_year']) ?>
+                </p>
+                <?php if (!empty($ed['description'])): ?>
+                <p class="text-sm mt-2 whitespace-pre-line">
+                  <?= e($ed['description']) ?>
+                </p>
+                <?php endif; ?>
+              </div>
+              <?php endforeach; ?>
+              <?php else: ?>
+              <div class="card sm:col-span-2 lg:col-span-3">
+                <p class="opacity-60">Aucune formation pour le moment.</p>
+              </div>
+              <?php endif; ?>
             </div>
           </div>
         </section>
 
-        <section>
+        
+        <section id="skills">
           <div class="flex items-center w-full px-4">
             <h3 class="section-title mb-4">Skills</h3>
             <button
               class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border mb-6 border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              data-collapse="#skills_more"
+              aria-expanded="false"
+              aria-controls="skills_more"
               aria-label="Expand theme"
+              title="Afficher/masquer les compétences"
             >
               <svg
-                class="w-6 h-6"
-                class="chevron-down"
+                class="w-6 h-6 chevron-down"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
                 fill="none"
@@ -257,19 +316,27 @@
           <hr
             class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
           />
-          <span id="dots">...</span>
-          <div id="more" class="hidden">
+          
+          <div id="skills_more" class="hidden">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div class="card"></div>
-              <div class="card"></div>
-              <div class="card"></div>
-              <div class="card"></div>
+              <?php if ($skills): ?>
+              <?php foreach ($skills as $s): ?>
+              <div class="card">
+                <p class="font-bulb text-lg"><?= e($s['label']) ?></p>
+                <p class="text-base opacity-70"><?= e($s['level'] ?? '') ?></p>
+              </div>
+              <?php endforeach; ?>
+              <?php else: ?>
+              <div class="card sm:col-span-2 lg:col-span-3">
+                <p class="opacity-60">Aucune compétence pour le moment.</p>
+              </div>
+              <?php endif; ?>
             </div>
           </div>
         </section>
 
         <footer class="flex flex-col items-end gap-1 pt-6">
-          <p class="text-base">Meghan CRESCI‑HUMANN</p>
+          <p class="text-base"><?= e($owner['name']) ?></p>
           <p class="opacity-60">
             All rights reserved <span class="opacity-40">©</span> 2025
           </p>

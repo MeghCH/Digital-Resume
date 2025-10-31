@@ -1,101 +1,126 @@
-function toggleDarkMode() {
-  // On recupere body.
-  const body = document.body;
-  // On lit la valeur de l'attribut "data-theme" pour savoir a quel theme on est.
-  const bodyActualMode = body.getAttribute("data-theme");
-  // Par defaut on est white mode donc new-theme passera a dark.
-  let newTheme = "dark";
-  if (bodyActualMode === "dark") {
-    newTheme = "light";
-  }
-  // Application du theme.
-  body.setAttribute("data-theme", newTheme);
 
-  // Affichage de la bonne icone.
-  const sunIcon = document.getElementById("Sun");
-  const moonIcon = document.getElementById("Moon");
-  if (newTheme === "dark") {
-    sunIcon.removeAttribute("hidden");
-    moonIcon.setAttribute("hidden", "");
-  } else {
-    sunIcon.setAttribute("hidden", "");
-    moonIcon.removeAttribute("hidden");
-  }
-}
+(function () {
+  const root = document.documentElement; // <html>, pas <body>
+  const sun = document.getElementById("Sun");
+  const moon = document.getElementById("Moon");
 
-function toggleText() {
-            var dots = document.getElementById("dots");
-            var moreText = document.getElementById("more");
-            var button = document.getElementById("button");
-
-            if (dots.classList.contains("hidden")) {
-                // Show the dots
-                dots.classList.remove("hidden");
-
-                // Hide the more text
-                moreText.classList.add("hidden");
-
-                // change text of the button
-                button.innerHTML = "Read more";
-            } else {
-                // Hide the dots
-                dots.classList.add("hidden");
-
-                // hide the more text
-                moreText.classList.remove("hidden");
-
-                // change text of the button
-                button.innerHTML = "Read less";
-            }
-        }
   
-        function toggleText() {
-            var dots = document.getElementById("dots_bis");
-            var moreText = document.getElementById("more_bis");
-            var button = document.getElementById("button_bis");
+  try {
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark" || saved === "light")
+      root.setAttribute("data-theme", saved);
+  } catch {}
 
-            if (dots.classList.contains("hidden")) {
-                // Show the dots
-                dots.classList.remove("hidden");
+  function syncIcons() {
+    const isDark = root.getAttribute("data-theme") === "dark";
+    if (sun && moon) {
+      sun.hidden = !isDark;
+      moon.hidden = isDark;
+    }
+  }
+  syncIcons();
 
-                // Hide the more text
-                moreText.classList.add("hidden");
+  window.toggleDarkMode = function toggleDarkMode() {
+    const current = root.getAttribute("data-theme") || "light";
+    const next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+    syncIcons();
+  };
+})();
 
-                // change text of the button
-                button.innerHTML = "Read more";
-            } else {
-                // Hide the dots
-                dots.classList.add("hidden");
-
-                // hide the more text
-                moreText.classList.remove("hidden");
-
-                // change text of the button
-                button.innerHTML = "Read less";
-            }
-        }
-
-
-// https://stackoverflow.com/questions/77628677/how-do-i-make-an-element-follow-the-mouse
-
-// Fonction pour l'animation du curseur fleur.
-const cursor = document.getElementById("custom-cursor");
-
-function onMove(event) {
-  // Coordonnee du curseur sur l'ecran.
-  const { clientX, clientY } = event;
-  // méthode .animate() (API Web Animations) pour déplacer le curseur en douceur vers la position de la souris.
-  cursor.animate(
-    {
-      left: clientX + "px",
-      top: clientY + "px",
-    },
-    // forwards pour que la fleure garde sa dernière position à la fin de l’animation
-    { duration: 1000, fill: "forwards" }
-  );
+async function fetchJSON(url, options) {
+  const res = await fetch(url, options);
+  if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+  const ct = res.headers.get("content-type") || "";
+  if (!ct.includes("application/json")) {
+    const body = await res.text();
+    throw new Error(
+      `Expected JSON from ${url}, got ${ct}. Body: ${body.slice(0, 120)}`
+    );
+  }
+  return res.json();
 }
 
-// Fonction qui active l'animation onMove pour les ecrans de plus de 1024px.
+
+const btn = document.getElementById("button");
+if (btn) {
+  btn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    try {
+      const res = await fetch("/php/read.php");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      await res.json();
+    } catch (err) {
+      console.error(err);
+      // évite alertContainer non défini
+      alert("Une erreur est survenue.");
+    }
+  });
+}
+
+
+async function loadResume(userId = 1) {
+  try {
+    const res = await fetch(
+      `/php/get_resume.php?user_id=${encodeURIComponent(userId)}`
+    );
+    if (!res.ok) {
+      console.error("HTTP error:", res.status);
+      return;
+    }
+    const data = await res.json();
+    const out = document.getElementById("out");
+    if (out) out.textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    console.error("Fetch failed:", err);
+  }
+}
+
+async function addExperience() {
+  const payload = {
+    user_id: 1, // harmonisé: user_id (pas users_id)
+    name: "Ma société",
+    description: "Développement de features.",
+    startdate: "2024-01-01",
+    enddate: null,
+  };
+
+  const res = await fetch("/php/add_experience.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {}
+  if (!res.ok) {
+    console.error("Erreur API", res.status, data);
+    return;
+  }
+
+  console.log("Insert result:", data);
+  await loadResume();
+}
+
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-collapse]");
+  if (!btn) return;
+  const id = btn.getAttribute("data-collapse");
+  const section = document.querySelector(id);
+  if (!section) return;
+  const expanded = btn.getAttribute("aria-expanded") === "true";
+  btn.setAttribute("aria-expanded", String(!expanded));
+  section.classList.toggle("hidden", expanded);
+});
+
+
+
 function cursorAnimation() {
   if (document.body.clientWidth >= 1024) {
     document.body.addEventListener("pointermove", onMove, { passive: true });
