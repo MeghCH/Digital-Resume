@@ -65,3 +65,7 @@ body {
 .rotation-animation {
   animation: rotation 2000ms linear infinite;
 }
+
+.card {
+  width: 100%;
+}

@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/php/config.php'; 
 
 $userId = isset($_GET['user_id']) ? (int)$_GET['user_id'] : 0;
 if ($userId <= 0) {
@@ -50,5 +50,13 @@ $sk = $pdo->prepare('
 $sk->execute([':id' => $userId]);
 $skills = $sk->fetchAll(PDO::FETCH_ASSOC);
 
-// Helper d’échappement
 function e($v){ return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
+
+if (!empty($owner['picture'])): ?>
+  <img
+    src="<?= e($owner['picture']) ?>"
+    alt="Photo de profil de <?= e($owner['firstname']) ?>"
+    class="aspect-square rounded-full mx-auto mb-6 object-cover w-60 h-70"
+  />
+<?php endif; ?>
+
