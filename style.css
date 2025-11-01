@@ -34,6 +34,7 @@ body {
 /* Creation de l'id fleure curseur. */
 #custom-cursor {
   position: relative;
+  pointer-events: none;
 }
 
 /* Pour les ecrans type ordi, la fleure suit le curseur. */
@@ -66,6 +67,12 @@ body {
   animation: rotation 2000ms linear infinite;
 }
 
+/* Tout est dans une card */
 .card {
   width: 100%;
+}
+
+/* Eviter le le curseur fleur cache certaine chose */
+#custom-cursor {
+  pointer-events: none;
 }

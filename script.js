@@ -30,6 +30,26 @@
   };
 })();
 
+// Mail to
+const contactLink = document.getElementById("contactLink");
+
+function setActiveButton(userId) {
+  document.querySelectorAll(".user-switch[data-user-id]").forEach((btn) => {
+    const active = btn.getAttribute("data-user-id") === String(userId);
+    btn.classList.toggle("bg-neutral-500", active);
+    btn.classList.toggle("text-neutral-100", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+function buildMailto(name, email) {
+  const subject = "Contact from your resume";
+  const body = `Hello ${name || ""},`;
+  return `mailto:${encodeURIComponent(
+    email || ""
+  )}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 // Requete fetch JSON avec gestion d'erreurs
 async function fetchJSON(url, options) {
   const res = await fetch(url, options);
@@ -68,6 +88,10 @@ function renderProfile(owner) {
   setText("profile_phone", owner.phone || "—");
   setImg("profile_picture", owner.picture || "");
 
+  if (contactLink) {
+    contactLink.href = buildMailto(fullname, owner.email || "");
+  }
+
   document.title = `CV — ${fullname}`;
 }
 
@@ -76,7 +100,7 @@ function renderExperiences(experiences) {
   if (!wrap) return;
   wrap.innerHTML = "";
   if (!experiences || experiences.length === 0) {
-    wrap.innerHTML = `<div class="card opacity-70">Aucune expérience pour le moment.</div>`;
+    wrap.innerHTML = `<div class="card opacity-70">No experience at this time.</div>`;
     return;
   }
   for (const x of experiences) {
@@ -104,7 +128,7 @@ function renderEducations(educations) {
   if (!wrap) return;
   wrap.innerHTML = "";
   if (!educations || educations.length === 0) {
-    wrap.innerHTML = `<div class="card opacity-70">Aucune formation pour le moment.</div>`;
+    wrap.innerHTML = `<div class="card opacity-70">No training courses available at this time.</div>`;
     return;
   }
   for (const ed of educations) {
@@ -132,7 +156,7 @@ function renderSkills(skills) {
   if (!wrap) return;
   wrap.innerHTML = "";
   if (!skills || skills.length === 0) {
-    wrap.innerHTML = `<div class="card opacity-70">Aucune compétence pour le moment.</div>`;
+    wrap.innerHTML = `<div class="card opacity-70">No skills at this time.</div>`;
     return;
   }
   for (const s of skills) {
@@ -155,6 +179,8 @@ function escapeHTML(str) {
     .replaceAll("'", "&#39;");
 }
 
+const API_BASE = "";
+
 // Button chevron display and hide
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-collapse]");
@@ -174,26 +200,361 @@ document.addEventListener("click", (e) => {
   }
 });
 
-async function loadResume(userId = 1) {
+// Button change user
+async function loadResume(userId = 1, { pushState = true } = {}) {
   try {
-    const data = await fetchJSON(
-      `/php/read.php?user_id=${encodeURIComponent(userId)}`
-    );
+    const uid = Number(userId);
+    setActiveButton(uid);
+    setText("profile_name", "Chargement…");
+
+    const data = await fetchJSON(`view.php?user_id=${uid}&format=json`);
+
     renderProfile(data.owner || {});
     renderExperiences(data.experiences || []);
     renderEducations(data.educations || []);
     renderSkills(data.skills || []);
+
+    if (pushState && window.history && history.pushState) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("user_id", String(uid));
+      history.pushState({ user_id: uid }, "", url.toString());
+    }
   } catch (err) {
     console.error("loadResume()", err);
     const p = document.createElement("p");
     p.className = "card bg-red-50 text-red-700";
-    p.textContent = "Erreur de chargement des données.";
+    p.textContent = "Error loading data.";
     document.body.prepend(p);
   }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  loadResume(1);
+  const url = new URL(location.href);
+  const initialUserId = url.searchParams.get("user_id") || "1";
+  loadResume(initialUserId, { pushState: false });
+});
+
+window.addEventListener("popstate", (e) => {
+  const uid =
+    (e.state && e.state.user_id) ||
+    new URL(location.href).searchParams.get("user_id") ||
+    "1";
+  loadResume(uid, { pushState: false });
+});
+
+const isEditPage =
+  !!window.__EDIT_MODE__ || location.pathname.endsWith("/edit.php");
+let currentUserId =
+  Number(new URL(location.href).searchParams.get("user_id")) || 1;
+
+// Afficher/masquer les 3 boutons selon la page
+function applyEditVisibility() {
+  const ids = ["xp", "ed", "sk"];
+  ids.forEach((ns) => {
+    ["create", "update", "delete"].forEach((kind) => {
+      const b = document.getElementById(`${ns}-${kind}`);
+      if (b) b.style.display = isEditPage ? "inline-flex" : "none";
+    });
+  });
+}
+document.addEventListener("DOMContentLoaded", applyEditVisibility);
+
+function pickIdFrom(list, label) {
+  if (!list?.length) {
+    alert(`No element in ${label}.`);
+    return null;
+  }
+  const lines = list
+    .map((x, i) => `${i + 1}. [${x.id}] ${x.name ?? x.level ?? ""}`)
+    .join("\n");
+  const input = prompt(
+    `${label}\n${lines}\n\nEnter the NUMBER to modify/delete :`
+  );
+  const idx = Number(input) - 1;
+  if (!(idx >= 0 && idx < list.length)) return null;
+  return list[idx].id;
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".user-switch[data-user-id]");
+  if (!btn) return;
+  e.preventDefault();
+  const uid = Number(btn.getAttribute("data-user-id"));
+  if (!uid) return;
+  currentUserId = uid;
+  loadResume(uid, { pushState: true });
+});
+
+// Create experience
+document.getElementById("xp-create")?.addEventListener("click", async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+
+  const name = prompt("Name ?");
+  if (!name) return;
+  const description = prompt("Description (optional)") || null;
+
+  const startdate = prompt("Start (YYYY-MM-DD) ?");
+  if (!startdate) return;
+  const enddate = prompt("End (YYYY-MM-DD, empty if in progress)") || null;
+
+  try {
+    await fetchJSON(`${API_BASE}/add_experience.php`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        user_id: currentUserId,
+        name,
+        description,
+        startdate,
+        enddate,
+      }),
+    });
+    await loadResume(currentUserId, { pushState: false });
+  } catch (err) {
+    console.error("XP create error:", err);
+    alert("Error adding experience: " + err.message);
+  }
+});
+
+// modif experience
+document.getElementById("xp-update")?.addEventListener("click", async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  try {
+    const data = await fetchJSON(
+      `view.php?user_id=${currentUserId}&format=json&t=${Date.now()}`
+    );
+    const id = pickIdFrom(data.experiences, "Experiences");
+    if (!id) return;
+
+    const name = prompt("New name ?");
+    if (!name) return;
+    const description = prompt("Description (optional)") || null;
+
+    const startdate = prompt("Start (YYYY-MM-DD) ?");
+    if (!startdate) return;
+    const enddate = prompt("End (YYYY-MM-DD, empty if in progress)") || null;
+
+    await fetchJSON(`${API_BASE}/update_experience.php`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id,
+        user_id: currentUserId,
+        name,
+        description,
+        startdate,
+        enddate,
+      }),
+    });
+
+    await loadResume(currentUserId, { pushState: false });
+    alert("Updated experience !");
+  } catch (err) {
+    console.error("XP update error:", err);
+    alert("Modification error: " + err.message);
+  }
+});
+
+// Delete experience
+document.getElementById("xp-delete")?.addEventListener("click", async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  try {
+    const data = await fetchJSON(
+      `view.php?user_id=${currentUserId}&format=json&t=${Date.now()}`
+    );
+    const id = pickIdFrom(data.experiences, "Experiences");
+    if (!id) return;
+    if (!confirm("Delete this experience?")) return;
+
+    await fetchJSON(`${API_BASE}/delete_experience.php`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, user_id: currentUserId }),
+    });
+
+    await loadResume(currentUserId, { pushState: false });
+  } catch (err) {
+    console.error("XP delete error:", err);
+    alert("Delete error: " + err.message);
+  }
+});
+
+// Create education
+document.getElementById("ed-create")?.addEventListener("click", async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+
+  const name = prompt("Name ?");
+  if (!name) return;
+  const description = prompt("Description (optional)") || null;
+
+  const startdate = prompt("Start (YYYY-MM-DD) ?");
+  if (!startdate) return;
+  const enddate = prompt("End (YYYY-MM-DD, empty if in progress)") || null;
+
+  try {
+    await fetchJSON(`${API_BASE}/add_education.php`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        user_id: currentUserId,
+        name,
+        description,
+        startdate,
+        enddate,
+      }),
+    });
+    await loadResume(currentUserId, { pushState: false });
+  } catch (err) {
+    console.error("EDU create error:", err);
+    alert("Error adding formation: " + err.message);
+  }
+});
+
+// Modif education
+document.getElementById("ed-update")?.addEventListener("click", async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  try {
+    const data = await fetchJSON(
+      `view.php?user_id=${currentUserId}&format=json&t=${Date.now()}`
+    );
+    const id = pickIdFrom(data.educations, "Formations");
+    if (!id) return;
+
+    const name = prompt("Name ?");
+    if (!name) return;
+    const description = prompt("Description (optional)") || null;
+
+    const startdate = prompt("Start (YYYY-MM-DD) ?");
+    if (!startdate) return;
+    const enddate = prompt("End (YYYY-MM-DD, empty if in progress)") || null;
+
+    await fetchJSON(`${API_BASE}/update_education.php`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id,
+        user_id: currentUserId,
+        name,
+        description,
+        startdate,
+        enddate,
+      }),
+    });
+
+    await loadResume(currentUserId, { pushState: false });
+    alert("Formation updated!");
+  } catch (err) {
+    console.error("EDU update error:", err);
+    alert("Error modifying formation  : " + err.message);
+  }
+});
+
+// Delete education
+document.getElementById("ed-delete")?.addEventListener("click", async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  try {
+    const data = await fetchJSON(
+      `view.php?user_id=${currentUserId}&format=json&t=${Date.now()}`
+    );
+    const id = pickIdFrom(data.educations, "Formations");
+    if (!id) return;
+    if (!confirm("Delete this formation ?")) return;
+
+    await fetchJSON(`${API_BASE}/delete_education.php`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, user_id: currentUserId }),
+    });
+
+    await loadResume(currentUserId, { pushState: false });
+    alert("Formation deleted !");
+  } catch (err) {
+    console.error("EDU delete error:", err);
+    alert("Error deleting formation  : " + err.message);
+  }
+});
+
+// Create skills
+document.getElementById("sk-create")?.addEventListener("click", async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+
+  const name = prompt("Skill name ?");
+  if (!name) return;
+  const level = prompt("Level (optional)") || null;
+
+  try {
+    await fetchJSON(`${API_BASE}/add_skill.php`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id: currentUserId, name, level }),
+    });
+    await loadResume(currentUserId, { pushState: false });
+  } catch (err) {
+    console.error("SKILL create error:", err);
+    alert("Error adding skill: " + err.message);
+  }
+});
+
+// Modif skills
+document.getElementById("sk-update")?.addEventListener("click", async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  try {
+    const data = await fetchJSON(
+      `view.php?user_id=${currentUserId}&format=json&t=${Date.now()}`
+    );
+    const id = pickIdFrom(data.skills, "Skills");
+    if (!id) return;
+
+    const name = prompt("Skill name ?");
+    if (!name) return;
+    const level = prompt("Level (optional)") || null;
+
+    await fetchJSON(`${API_BASE}/update_skill.php`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, user_id: currentUserId, name, level }),
+    });
+
+    await loadResume(currentUserId, { pushState: false });
+    alert("Skills updated !");
+  } catch (err) {
+    console.error("SKILL update error:", err);
+    alert("Error modifying competency : " + err.message);
+  }
+});
+
+// Delete skills
+document.getElementById("sk-delete")?.addEventListener("click", async (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  try {
+    const data = await fetchJSON(
+      `view.php?user_id=${currentUserId}&format=json&t=${Date.now()}`
+    );
+    const id = pickIdFrom(data.skills, "Skills");
+    if (!id) return;
+    if (!confirm("Delete this skill ?")) return;
+
+    await fetchJSON(`${API_BASE}/delete_skill.php`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, user_id: currentUserId }),
+    });
+
+    await loadResume(currentUserId, { pushState: false });
+    alert("Deleted skill !");
+  } catch (err) {
+    console.error("SKILL delete error:", err);
+    alert("Error deleting skill : " + err.message);
+  }
 });
 
 // Curseur fleur

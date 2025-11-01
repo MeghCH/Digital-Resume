@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-define('DB_PATH', __DIR__ . '/../database/resume.db');
+define('DB_PATH', __DIR__ . '/database/resume.db');
 
 function get_pdo(): PDO {
   $pdo = new PDO('sqlite:' . DB_PATH, null, null, [

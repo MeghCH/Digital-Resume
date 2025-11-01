@@ -43,8 +43,29 @@
     >
       <!-- navbar -->
       <nav
-        class="flex gap-2 content-center bg-neutral-300/90 dark:bg-neutral-800/90 backdrop-blur rounded-full p-1 shadow-lg text-neutral-700 dark:text-neutral-200"
+        class="flex flex-wrap justify-center gap-2 content-center bg-neutral-300/90 dark:bg-neutral-800/90 backdrop-blur rounded-full p-1 shadow-lg text-neutral-700 dark:text-neutral-200 overflow-x-auto"
       >
+        <a
+          href="#"
+          data-user-id="1"
+          class="user-switch rounded-full px-4 py-2.5 font-semibold hover:bg-neutral-500 hover:text-neutral-100 transition"
+          aria-pressed="false"
+          >Meghan</a
+        >
+        <a
+          href="#"
+          data-user-id="2"
+          class="user-switch rounded-full px-4 py-2.5 font-semibold hover:bg-neutral-500 hover:text-neutral-100 transition"
+          aria-pressed="false"
+          >Seyf</a
+        >
+        <a
+          id="homeBtn"
+          class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
+          href="view.php?user_id=<?= (int)$owner['id'] ?>"
+          >Home</a
+        >
+
         <a
           class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
           href="#profile"
@@ -67,11 +88,17 @@
         >
 
         <a
+          id="contactLink"
           class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
-          href="mailto:<?= e($owner['email'] ?: 'meghan.cresci@example.com') ?>?subject=Contact%20depuis%20votre%20CV&body=Bonjour%20<?= urlencode($owner['name']) ?>,"
+          href="#"
           >Contact</a
         >
-
+        <a
+          id="editBtn"
+          class="rounded-full px-4 py-2.5 hover:bg-neutral-500 hover:text-neutral-100 transition"
+          href="edit.php?user_id=<?= (int)$owner['id'] ?>"
+          >Edit</a
+        >
         <button
           class="size-11 p-2.5 rounded-full hover:bg-neutral-500 hover:text-neutral-100 transition"
           onclick="toggleDarkMode()"
@@ -104,14 +131,12 @@
 
     <div class="w-full max-w-6xl px-4 md:px-8 pt-36 pb-24 lg:pt-32">
       <main class="space-y-20">
-        <!-- Profile -->
+        <!-- Profile/user -->
         <section id="profile">
           <header class="mb-3 flex items-center justify-end space-x-3">
             <h1
               class="font-bulb section-title animate-[fadeInUp_0.9s_ease-out_forwards]"
-            >
-              <?= e($owner['firstname'].' '.$owner['lastname']) ?>
-            </h1>
+            ></h1>
             <h2
               class="font-bulb section-title text-right animate-[fadeInUp_0.9s_ease-out_forwards]"
             >
@@ -148,7 +173,7 @@
               <img
                 id="profile_picture"
                 alt="Photo"
-                class="rounded-xl shadow-md"
+                class="rounded-full shadow-md aspect-square object-cover"
                 style="max-width: 160px; display: none"
               />
             </div>
@@ -177,9 +202,9 @@
 
         <!-- Experiences -->
         <section id="experience">
-          <div class="flex items-center gap-3 mb-3">
+          <div class="flex items-center gap-2 mb-3">
             <h2 class="section-title animate-[fadeInUp_0.9s_ease-out_forwards]">
-              Experience
+              Experiences
             </h2>
             <button
               class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
@@ -202,6 +227,54 @@
                 <path d="M6 9l6 6 6-6" />
               </svg>
             </button>
+            <button
+              type="button"
+              id="xp-create"
+              class="icon-btn size-8 rounded-full bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 p-2"
+              title="Create"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M13.0001 10.9999L22.0002 10.9997L22.0002 12.9997L13.0001 12.9999L13.0001 21.9998L11.0001 21.9998L11.0001 12.9999L2.00004 13.0001L2 11.0001L11.0001 10.9999L11 2.00025L13 2.00024L13.0001 10.9999Z"
+                ></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="xp-update"
+              class="icon-btn size-8 rounded-full bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 p-2"
+              title="Update"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M9.24264 18.9967H21V20.9967H3V16.754L12.8995 6.85453L17.1421 11.0972L9.24264 18.9967ZM14.3137 5.44032L16.435 3.319C16.8256 2.92848 17.4587 2.92848 17.8492 3.319L20.6777 6.14743C21.0682 6.53795 21.0682 7.17112 20.6777 7.56164L18.5563 9.68296L14.3137 5.44032Z"
+                ></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="xp-delete"
+              class="icon-btn size-8 rounded-full bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-red-500 dark:text-red-400 p-2"
+              title="Delete"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM9 11V17H11V11H9ZM13 11V17H15V11H13ZM9 4V6H15V4H9Z"
+                ></path>
+              </svg>
+            </button>
           </div>
           <hr
             class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
@@ -209,7 +282,7 @@
 
           <div id="experience_more" class="hidden">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div id="experience_more">
+              <div>
                 <div id="experiences_list" class="grid gap-4"></div>
               </div>
             </div>
@@ -222,7 +295,7 @@
             <h3
               class="section-title text-right animate-[fadeInUp_0.9s_ease-out_forwards]"
             >
-              Education
+              Educations
             </h3>
             <button
               class="inline-flex items-center justify-center size-9 p-2.5 rounded-3xl border border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
@@ -245,6 +318,54 @@
                 <path d="M6 9l6 6 6-6" />
               </svg>
             </button>
+            <button
+              type="button"
+              id="ed-create"
+              class="icon-btn size-8 rounded-full bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 p-2"
+              title="Create"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M13.0001 10.9999L22.0002 10.9997L22.0002 12.9997L13.0001 12.9999L13.0001 21.9998L11.0001 21.9998L11.0001 12.9999L2.00004 13.0001L2 11.0001L11.0001 10.9999L11 2.00025L13 2.00024L13.0001 10.9999Z"
+                ></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="ed-update"
+              class="icon-btn size-8 rounded-full bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 p-2"
+              title="Update"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M9.24264 18.9967H21V20.9967H3V16.754L12.8995 6.85453L17.1421 11.0972L9.24264 18.9967ZM14.3137 5.44032L16.435 3.319C16.8256 2.92848 17.4587 2.92848 17.8492 3.319L20.6777 6.14743C21.0682 6.53795 21.0682 7.17112 20.6777 7.56164L18.5563 9.68296L14.3137 5.44032Z"
+                ></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="ed-delete"
+              class="icon-btn size-8 rounded-full bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-red-500 dark:text-red-400 p-2"
+              title="Delete"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM9 11V17H11V11H9ZM13 11V17H15V11H13ZM9 4V6H15V4H9Z"
+                ></path>
+              </svg>
+            </button>
           </div>
           <hr
             class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
@@ -252,7 +373,7 @@
 
           <div id="education_more" class="hidden">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div id="education_more">
+              <div>
                 <div id="educations_list" class="grid gap-4"></div>
               </div>
             </div>
@@ -261,7 +382,7 @@
 
         <!-- Skills -->
         <section id="skills">
-          <div class="flex items-center w-full gap-3 mb-3">
+          <div class="flex items-center w-full gap-2 mb-3">
             <h3 class="section-title animate-[fadeInUp_0.9s_ease-out_forwards]">
               Skills
             </h3>
@@ -286,21 +407,68 @@
                 <path d="M6 9l6 6 6-6" />
               </svg>
             </button>
+            <button
+              type="button"
+              id="sk-create"
+              class="icon-btn size-8 rounded-full bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 p-2"
+              title="Create"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M13.0001 10.9999L22.0002 10.9997L22.0002 12.9997L13.0001 12.9999L13.0001 21.9998L11.0001 21.9998L11.0001 12.9999L2.00004 13.0001L2 11.0001L11.0001 10.9999L11 2.00025L13 2.00024L13.0001 10.9999Z"
+                ></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="sk-update"
+              class="icon-btn size-8 rounded-full bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 p-2"
+              title="Update"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M9.24264 18.9967H21V20.9967H3V16.754L12.8995 6.85453L17.1421 11.0972L9.24264 18.9967ZM14.3137 5.44032L16.435 3.319C16.8256 2.92848 17.4587 2.92848 17.8492 3.319L20.6777 6.14743C21.0682 6.53795 21.0682 7.17112 20.6777 7.56164L18.5563 9.68296L14.3137 5.44032Z"
+                ></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="sk-delete"
+              class="icon-btn size-8 rounded-full bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 text-red-500 dark:text-red-400 p-2"
+              title="Delete"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM9 11V17H11V11H9ZM13 11V17H15V11H13ZM9 4V6H15V4H9Z"
+                ></path>
+              </svg>
+            </button>
           </div>
           <hr
             class="mb-8 border-t border-neutral-300 dark:border-neutral-700"
           />
 
           <div id="skills_more" class="hidden">
-            <div id="skills_more">
-              <div
-                id="skills_list"
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 place-items-center"
-              ></div>
-            </div>
+            <div
+              id="skills_list"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 place-items-center"
+            ></div>
           </div>
         </section>
 
+        <!-- Fin de page -->
         <footer class="flex flex-col items-end gap-1 pt-6">
           <p class="opacity-60">
             All rights reserved <span class="opacity-40">©</span> 2025
