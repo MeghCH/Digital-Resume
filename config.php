@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-define('DB_PATH', __DIR__ . '/database/resume.db');
+define('DB_PATH', '/home/seyf/Bureau/B-WEB-100-STG-1-1-firstwebsite-4/database/resume.db');
 
 function get_pdo(): PDO {
   $path = getenv('SQLITE_PATH') ?: DB_PATH;
