@@ -1,11 +1,26 @@
-# version: '3.8'
+version: '3.8'
 
 services:
-  php-app:
+  db:
+    image: alpine:latest
+    volumes:
+      - ./database:/data
+    command: sleep infinity
+    networks:
+      - app_network
+
+  web:
     build: .
     ports:
       - "8080:80"
-    volumes:
-      - ./database:/var/www/html/database
+    volumes_from:
+      - db
+    depends_on:
+      - db
     environment:
-      - APACHE_DOCUMENT_ROOT=/var/www/html
+      SQLITE_PATH: /data/resume.db
+    networks:
+      - app_network
+
+networks:
+  app_network:
